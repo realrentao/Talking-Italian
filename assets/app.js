@@ -88,44 +88,9 @@
     });
   }
 
-  // 速查页等词表无教材原声：回退到浏览器 it-IT 合成音（仅对显式声明 data-tts 的元素生效）
-  var ttsVoice = null;
-  function pickVoice() {
-    var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-    for (var i = 0; i < voices.length; i++) {
-      var l = (voices[i].lang || '').toLowerCase();
-      if (l === 'it-it' || l === 'it' || l.indexOf('it-') === 0) { ttsVoice = voices[i]; return; }
-    }
-  }
-  if ('speechSynthesis' in window) {
-    pickVoice();
-    window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
-  }
-  function speakTTS(el, text) {
-    if (!('speechSynthesis' in window)) return;
-    var synth = window.speechSynthesis;
-    try { synth.cancel(); } catch (e) {}
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'it-IT';
-    u.rate = 0.9;
-    if (ttsVoice) u.voice = ttsVoice;
-    var clear = function () { el.classList && el.classList.remove('speaking'); };
-    u.onend = clear;
-    u.onerror = clear;
-    try { synth.speak(u); } catch (e) { clear(); }
-  }
-
   window.speakEl = function (el) {
     var src = el.getAttribute('data-audio');
-    if (!src) {
-      var tts = el.getAttribute('data-tts');
-      if (tts) {
-        document.querySelectorAll('.speaking').forEach(function (x) { x.classList.remove('speaking'); });
-        el.classList && (el.classList.add('speaking'));
-        speakTTS(el, tts);
-      }
-      return;
-    }
+    if (!src) return;
     document.querySelectorAll('.speaking').forEach(function (x) { x.classList.remove('speaking'); });
     el.classList && (el.classList.add('speaking'));
 
