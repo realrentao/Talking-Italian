@@ -20,6 +20,7 @@
                  typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function';
   // 连播队列：每句按显示模式展开为多条语言音频；mode 在切换按钮时同步
   var playAll = { active: false, loop: false, q: [], qi: 0, mode: 'all' };
+  var ipaOn = false;   // IPA 音标默认关闭，切课保持
 
   function ensurePlayer() {
     if (!player) {
@@ -197,8 +198,10 @@
         '<div class="play-ctrl"><button id="play-all" class="btn">▶ 全部播放</button>' +
         '<button id="loop-toggle" class="btn' + (playAll.loop ? ' active' : '') + '" aria-pressed="' + (playAll.loop ? 'true' : 'false') + '">↻ 循环播放</button></div>' +
         '<div class="modes"><button data-m="all" class="active">三语</button>' +
-        '<button data-m="zh-it">中意</button><button data-m="it">仅意语</button></div></div>' +
-        '<div id="list">' + rows + '</div>' +
+        '<button data-m="zh-it">中意</button><button data-m="it">仅意语</button></div>' +
+        '<button id="ipa-toggle" class="btn' + (ipaOn ? ' active' : '') +
+        '" aria-pressed="' + (ipaOn ? 'true' : 'false') + '">IPA 音标</button></div>' +
+        '<div id="list"' + (ipaOn ? '' : ' class="hide-ipa"') + '>' + rows + '</div>' +
         '<div class="nav-buttons">' +
         (li > 1 ? '<a class="btn" href="#/lesson/G' + b + '-L' + String(li - 1).padStart(2, '0') + '">← 上一课</a>' : '') +
         (li < d.lessons.length ? '<a class="btn primary" href="#/lesson/G' + b + '-L' + String(li + 1).padStart(2, '0') + '">下一课 →</a>' : '') +
@@ -226,6 +229,14 @@
       loopBtn.classList.toggle('active', playAll.loop);
       loopBtn.setAttribute('aria-pressed', playAll.loop ? 'true' : 'false');
     });
+    var ipaBtn = document.getElementById('ipa-toggle');
+    if (ipaBtn) ipaBtn.addEventListener('click', function () {
+      ipaOn = !ipaOn;
+      ipaBtn.classList.toggle('active', ipaOn);
+      ipaBtn.setAttribute('aria-pressed', ipaOn ? 'true' : 'false');
+      var list = document.getElementById('list');
+      if (list) list.classList.toggle('hide-ipa', !ipaOn);
+    });
     document.querySelectorAll('.modes button').forEach(function (btn) {
       btn.addEventListener('click', function () {
         // 连播中切模式：记住当前句，按新模式重建队列并从该句继续
@@ -237,7 +248,7 @@
         document.querySelectorAll('#list .sent').forEach(function (el) {
           el.classList.toggle('hide-en', m !== 'all');
           el.classList.toggle('hide-zh', m === 'it');
-          /* IPA 常显，任何模式都不隐藏 */
+          /* IPA 由独立按钮控制，与显示模式无关 */
         });
         if (wasActive) {
           stopPlayAll();
