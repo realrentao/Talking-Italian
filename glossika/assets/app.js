@@ -138,7 +138,6 @@
       '<div class="hero-stats"><div class="hero-stat"><b>3</b><span>册</span></div>' +
       '<div class="hero-stat"><b>30</b><span>课</span></div>' +
       '<div class="hero-stat"><b>3000</b><span>句型</span></div></div>' +
-      '<p style="margin-top:16px"><a href="#/lesson/G1-L01" style="display:inline-block;background:#fff;color:#C0392B;font-weight:700;padding:10px 20px;border-radius:10px">🎧 进入逐句原声发音（Fluency 1 已上线 1000 句）→</a></p>' +
       '</div></header>' +
       '<div class="wrap"><section class="section"><div class="section-head"><h2>选择分册</h2>' +
       '<span class="sub">每册 1000 句 · 分 10 课 · 每课 100 句</span></div><div class="card-grid">' +
