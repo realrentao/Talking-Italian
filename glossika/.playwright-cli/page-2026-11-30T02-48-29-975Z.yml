@@ -1,0 +1,738 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "IT Glossika 三语学习站" [ref=e4] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e5]: IT
+        - generic [ref=e6]: Glossika 三语学习站
+      - generic [ref=e7]:
+        - link "总览" [ref=e8] [cursor=pointer]:
+          - /url: "#/"
+        - link "Fluency 1" [ref=e9] [cursor=pointer]:
+          - /url: "#/book/1"
+        - link "Fluency 2" [ref=e10] [cursor=pointer]:
+          - /url: "#/book/2"
+        - link "Fluency 3" [ref=e11] [cursor=pointer]:
+          - /url: "#/book/3"
+        - link "← 书架" [ref=e12] [cursor=pointer]:
+          - /url: ../index.html
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: FLUENCY 2 · 第 1 课
+        - heading "第 1 课 · 句 1–100" [level=2] [ref=e17]
+        - link "返回分册" [ref=e18] [cursor=pointer]:
+          - /url: "#/book/2"
+      - generic [ref=e19]:
+        - textbox "搜索中文 / 英文 / 意大利语…" [ref=e20]
+        - generic [ref=e21]:
+          - button "▶ 全部播放" [ref=e22] [cursor=pointer]
+          - button "↻ 循环播放" [ref=e23] [cursor=pointer]
+        - generic [ref=e24]:
+          - button "三语" [ref=e25] [cursor=pointer]
+          - button "中意" [ref=e26] [cursor=pointer]
+          - button "仅意语" [ref=e27] [cursor=pointer]
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]: "1"
+          - generic [ref=e31]:
+            - generic [ref=e32] [cursor=pointer]: 你见过她的画吗？
+            - generic [ref=e33] [cursor=pointer]: Have you seen any of her paintings?
+            - generic [ref=e34] [cursor=pointer]: Hai visto qualcuno dei suoi quadri?
+            - generic [ref=e35]: ạj vịsto kwalkụno dẹj swɔ̣j kwạdri?
+        - generic [ref=e36]:
+          - generic [ref=e37]: "2"
+          - generic [ref=e38]:
+            - generic [ref=e39] [cursor=pointer]: 我上周见过她的一些作品。
+            - generic [ref=e40] [cursor=pointer]: I saw some of her work last week.
+            - generic [ref=e41] [cursor=pointer]: Ho visto qualche suo lavoro la settimana scorsa.
+            - generic [ref=e42]: ɔ vịsto kwạlke sụo lavọro la setːimạna skọrsa.
+        - generic [ref=e43]:
+          - generic [ref=e44]: "3"
+          - generic [ref=e45]:
+            - generic [ref=e46] [cursor=pointer]: 布里吉特在工厂工作，但她做过很多不同的工作。
+            - generic [ref=e47] [cursor=pointer]: Brigitte works in a factory, but she's had a lot of different jobs.
+            - generic [ref=e48] [cursor=pointer]: Brigitta lavora in fabbrica, ma ha fatto molti lavori differenti.
+            - generic [ref=e49]: briʤịtːa lavọra in fạbːrika, m‿ a fạtːo mọlti lavọri difːerɛ̣nti.
+        - generic [ref=e50]:
+          - generic [ref=e51]: "4"
+          - generic [ref=e52]:
+            - generic [ref=e53] [cursor=pointer]: 五年前她在一家餐厅做服务员。
+            - generic [ref=e54] [cursor=pointer]: Five years ago she was a waitress in a restaurant.
+            - generic [ref=e55] [cursor=pointer]: Cinque (5) anni fa, faceva la cameriera in un ristorante.
+            - generic [ref=e56]: ʧịŋkwe (5) ạnːi fa, faʧẹva la kamerjẹra in un ristorạnte.
+        - generic [ref=e57]:
+          - generic [ref=e58]: "5"
+          - generic [ref=e59]:
+            - generic [ref=e60] [cursor=pointer]: 之后，她在农场工作过，但她并不太喜欢那份工作。
+            - generic [ref=e61] [cursor=pointer]: After that, she worked on a farm, but she didn't enjoy it very much.
+            - generic [ref=e62] [cursor=pointer]: In seguito, ha lavorato in una fattoria, ma non le è piaciuto molto.
+            - generic [ref=e63]: in sẹɡwito, a lavorạto in ụna fatːɔ̣rja, ma non l‿ ɛ̣ pjaʧụto mọlto.
+        - generic [ref=e64]:
+          - generic [ref=e65]: "6"
+          - generic [ref=e66]:
+            - generic [ref=e67] [cursor=pointer]: 你认识建红姐姐吗？
+            - generic [ref=e68] [cursor=pointer]: Do you know Jianhong's sister?
+            - generic [ref=e69] [cursor=pointer]: Conosci la sorella di Jianhong?
+            - generic [ref=e70]: konọʃi la sorɛ̣lːa di (…)?
+        - generic [ref=e71]:
+          - generic [ref=e72]: "7"
+          - generic [ref=e73]:
+            - generic [ref=e74] [cursor=pointer]: 我见过她几次，但从未和她说过话。
+            - generic [ref=e75] [cursor=pointer]: I've seen her a few times, but I've never spoken to her.
+            - generic [ref=e76] [cursor=pointer]: L'ho vista qualche volta, però non le ho mai parlato.
+            - generic [ref=e77]: lɔ vịsta kwạlke vɔ̣lta, perɔ̣ non le ɔ mạj parlạto.
+        - generic [ref=e78]:
+          - generic [ref=e79]: "8"
+          - generic [ref=e80]:
+            - generic [ref=e81] [cursor=pointer]: 你和她说过话吗？
+            - generic [ref=e82] [cursor=pointer]: Have you ever spoken to her?
+            - generic [ref=e83] [cursor=pointer]: Le hai mai parlato?
+            - generic [ref=e84]: le ạj mạj parlạto?
+        - generic [ref=e85]:
+          - generic [ref=e86]: "9"
+          - generic [ref=e87]:
+            - generic [ref=e88] [cursor=pointer]: 我上周在聚会上遇见了她，她人很好。
+            - generic [ref=e89] [cursor=pointer]: I met her at a party last week. She's very nice.
+            - generic [ref=e90] [cursor=pointer]: L'ho incontrata alla festa settimana scorsa. È molto carina.
+            - generic [ref=e91]: lɔ iŋkontrạt‿ ạlːa fɛ̣sta setːimạna skọrsa. ɛ̣ mọlto karịna.
+        - generic [ref=e92]:
+          - generic [ref=e93]: "10"
+          - generic [ref=e94]:
+            - generic [ref=e95] [cursor=pointer]: 每天有人打扫办公室。
+            - generic [ref=e96] [cursor=pointer]: Somebody cleans the office every day. > The office is cleaned every day.
+            - generic [ref=e97] [cursor=pointer]: Ogni giorno, qualcuno pulisce l'ufficio. > L'ufficio è pulito ogni giorno.
+            - generic [ref=e98]: ɔ̣ɲːi ʤọrno, kwalkụno pulịʃe lufːịʧo. > lufːịʧo ɛ̣ pulịt‿ ɔ̣ɲːi ʤọrno.
+        - generic [ref=e99]:
+          - generic [ref=e100]: "11"
+          - generic [ref=e101]:
+            - generic [ref=e102] [cursor=pointer]: 昨天有人打扫了办公室。
+            - generic [ref=e103] [cursor=pointer]: Somebody cleaned the office yesterday. > The office was cleaned yesterday.
+            - generic [ref=e104] [cursor=pointer]: Qualcuno ha pulito l'ufficio ieri. > Ieri, l'ufficio è stato pulito.
+            - generic [ref=e105]: kwalkụno a pulịto lufːịʧo jẹri. > jẹri, lufːịʧo ɛ̣ stạto pulịto.
+        - generic [ref=e106]:
+          - generic [ref=e107]: "12"
+          - generic [ref=e108]:
+            - generic [ref=e109] [cursor=pointer]: 黄油是由牛奶制成的。
+            - generic [ref=e110] [cursor=pointer]: Butter is made from milk.
+            - generic [ref=e111] [cursor=pointer]: Il burro è ricavato dal latte.
+            - generic [ref=e112]: il bụrːo ɛ̣ rikavạto dal lạtːe.
+        - generic [ref=e113]:
+          - generic [ref=e114]: "13"
+          - generic [ref=e115]:
+            - generic [ref=e116] [cursor=pointer]: 橙子进口到加拿大。
+            - generic [ref=e117] [cursor=pointer]: Oranges are imported into Canada.
+            - generic [ref=e118] [cursor=pointer]: Le arance sono importate in Canada.
+            - generic [ref=e119]: le arạɲʧe sọno importạte in kạnada.
+        - generic [ref=e120]:
+          - generic [ref=e121]: "14"
+          - generic [ref=e122]:
+            - generic [ref=e123] [cursor=pointer]: 这些房间多久打扫一次？
+            - generic [ref=e124] [cursor=pointer]: How often are these rooms cleaned?
+            - generic [ref=e125] [cursor=pointer]: Quanto spesso vengono pulite queste camere?
+            - generic [ref=e126]: kwạnto spɛ̣sːo vẹŋɡono pulịte kwɛ̣ste kạmere?
+        - generic [ref=e127]:
+          - generic [ref=e128]: "15"
+          - generic [ref=e129]:
+            - generic [ref=e130] [cursor=pointer]: 我从没被邀请参加过聚会。
+            - generic [ref=e131] [cursor=pointer]: I'm never invited to parties.
+            - generic [ref=e132] [cursor=pointer]: Non sono mai invitato alle feste.
+            - generic [ref=e133]: non sọno mạj invitạto ạlːe fɛ̣ste.
+        - generic [ref=e134]:
+          - generic [ref=e135]: "16"
+          - generic [ref=e136]:
+            - generic [ref=e137] [cursor=pointer]: 这座房子是一百年前建的。
+            - generic [ref=e138] [cursor=pointer]: This house was built one hundred (100) years ago.
+            - generic [ref=e139] [cursor=pointer]: Questa casa è stata costruita cent'anni fa.
+            - generic [ref=e140]: kwɛ̣sta kạza ɛ̣ stạta kostrwịta ʧentạnːi fa.
+        - generic [ref=e141]:
+          - generic [ref=e142]: "17"
+          - generic [ref=e143]:
+            - generic [ref=e144] [cursor=pointer]: 这些房子是一百年前建的。
+            - generic [ref=e145] [cursor=pointer]: These houses were built one hundred (100) years ago.
+            - generic [ref=e146] [cursor=pointer]: Queste case sono state costruite cent'anni fa.
+            - generic [ref=e147]: kwɛ̣ste kạze sọno stạte kostrwịte ʧentạnːi fa.
+        - generic [ref=e148]:
+          - generic [ref=e149]: "18"
+          - generic [ref=e150]:
+            - generic [ref=e151] [cursor=pointer]: 电话是什么时候发明的？
+            - generic [ref=e152] [cursor=pointer]: When was the telephone invented?
+            - generic [ref=e153] [cursor=pointer]: Quando è stato inventato il telefono?
+            - generic [ref=e154]: kwạndo ɛ̣ stạto inventạto il telɛ̣fono?
+        - generic [ref=e155]:
+          - generic [ref=e156]: "19"
+          - generic [ref=e157]:
+            - generic [ref=e158] [cursor=pointer]: 我们上周没有被邀请去参加聚会。
+            - generic [ref=e159] [cursor=pointer]: We weren't invited to the party last week.
+            - generic [ref=e160] [cursor=pointer]: La settimana scorsa, siamo stati invitati alla festa.
+            - generic [ref=e161]: la setːimạna skọrsa, sjạmo stạt‿ invitạti ạlːa fɛ̣sta.
+        - generic [ref=e162]:
+          - generic [ref=e163]: "20"
+          - generic [ref=e164]:
+            - generic [ref=e165] [cursor=pointer]: 事故中有人受伤吗？
+            - generic [ref=e166] [cursor=pointer]: Was anybody injured in the accident?
+            - generic [ref=e167] [cursor=pointer]: Qualcuno è rimasto ferito nell'incidente?
+            - generic [ref=e168]: kwalkụno ɛ̣ rimạsto ferịto nɛlːiɲʧidɛ̣nte?
+        - generic [ref=e169]:
+          - generic [ref=e170]: "21"
+          - generic [ref=e171]:
+            - generic [ref=e172] [cursor=pointer]: 两个人被送进了医院。
+            - generic [ref=e173] [cursor=pointer]: Two people were taken to the hospital.
+            - generic [ref=e174] [cursor=pointer]: Due persone sono state portate all'ospedale.
+            - generic [ref=e175]: dụe persọne sọno stạte portạte alːospedạle.
+        - generic [ref=e176]:
+          - generic [ref=e177]: "22"
+          - generic [ref=e178]:
+            - generic [ref=e179] [cursor=pointer]: 我1989年（1989）在哥伦比亚出生。
+            - generic [ref=e180] [cursor=pointer]: I was born in Colombia in nineteen eighty-nine (1989).
+            - generic [ref=e181] [cursor=pointer]: Sono nato in Colombia nel millenovecentottantanove (1989).
+            - generic [ref=e182]: sọno nạto in kolọmbja nɛl milːenoveʧentotːantanɔ̣ve ().
+        - generic [ref=e183]:
+          - generic [ref=e184]: "23"
+          - generic [ref=e185]:
+            - generic [ref=e186] [cursor=pointer]: 你在哪里出生的？——在台北。
+            - generic [ref=e187] [cursor=pointer]: Where were you born? — In Taipei.
+            - generic [ref=e188] [cursor=pointer]: Dove sei nato? — A Taipei.
+            - generic [ref=e189]: dọve sɛ̣j nạto? — a taipɛ̣j.
+        - generic [ref=e190]:
+          - generic [ref=e191]: "24"
+          - generic [ref=e192]:
+            - generic [ref=e193] [cursor=pointer]: 电话是贝尔在1876年（1876）发明的。
+            - generic [ref=e194] [cursor=pointer]: The telephone was invented by Bell in eighteen seventy-six (1876).
+            - generic [ref=e195] [cursor=pointer]: Il telefono è stato inventato da Bell nel milleottocentosettantasei (1876).
+            - generic [ref=e196]: il telɛ̣fono ɛ̣ stạto inventạto da bɛlː nɛl milːeotːoʧentozetːantasẹj ().
+        - generic [ref=e197]:
+          - generic [ref=e198]: "25"
+          - generic [ref=e199]:
+            - generic [ref=e200] [cursor=pointer]: 几天前我被狗咬了。
+            - generic [ref=e201] [cursor=pointer]: I was bitten by dog a few days ago.
+            - generic [ref=e202] [cursor=pointer]: Due giorni fa, sono stato morso da un cane.
+            - generic [ref=e203]: dụe ʤọrni fa, sọno stạto mɔ̣rso da un kạne.
+        - generic [ref=e204]:
+          - generic [ref=e205]: "26"
+          - generic [ref=e206]:
+            - generic [ref=e207] [cursor=pointer]: 你喜欢这些画吗？它们是我一个朋友的画。
+            - generic [ref=e208] [cursor=pointer]: Do you like these paintings? They were painted by a friend of mine.
+            - generic [ref=e209] [cursor=pointer]: Ti piacciono questi quadri? Sono stati dipinti da un mio amico.
+            - generic [ref=e210]: ti pjạtʧono kwɛ̣sti kwạdri? sọno stạti dipịnti da un mịo amịko.
+        - generic [ref=e211]:
+          - generic [ref=e212]: "27"
+          - generic [ref=e213]:
+            - generic [ref=e214] [cursor=pointer]: 这些房间每天都打扫吗？
+            - generic [ref=e215] [cursor=pointer]: Are these rooms cleaned every day?
+            - generic [ref=e216] [cursor=pointer]: Queste camere vengono pulite ogni giorno?
+            - generic [ref=e217]: kwɛ̣ste kạmere vẹŋɡono pulịte ɔ̣ɲːi ʤọrno?
+        - generic [ref=e218]:
+          - generic [ref=e219]: "28"
+          - generic [ref=e220]:
+            - generic [ref=e221] [cursor=pointer]: 玻璃是由沙子制成的。
+            - generic [ref=e222] [cursor=pointer]: Glass is made from sand.
+            - generic [ref=e223] [cursor=pointer]: Il vetro è ricavato dalla sabbia.
+            - generic [ref=e224]: il vẹtro ɛ̣ rikavạto dạlːa sạbːja.
+        - generic [ref=e225]:
+          - generic [ref=e226]: "29"
+          - generic [ref=e227]:
+            - generic [ref=e228] [cursor=pointer]: 邮票在邮局出售。
+            - generic [ref=e229] [cursor=pointer]: Stamps are sold at the post office.
+            - generic [ref=e230] [cursor=pointer]: I francobolli sono venduti in posta.
+            - generic [ref=e231]: i fraŋkobọlːi sọno vendụt‿ in pọsta.
+        - generic [ref=e232]:
+          - generic [ref=e233]: "30"
+          - generic [ref=e234]:
+            - generic [ref=e235] [cursor=pointer]: 这个词不太常用。
+            - generic [ref=e236] [cursor=pointer]: This word is not used very often.
+            - generic [ref=e237] [cursor=pointer]: Questa parola non è usata molto spesso.
+            - generic [ref=e238]: kwɛ̣sta parɔ̣la non ɛ̣ uzạta mọlto spɛ̣sːo.
+        - generic [ref=e239]:
+          - generic [ref=e240]: "31"
+          - generic [ref=e241]:
+            - generic [ref=e242] [cursor=pointer]: 我们可以在这里停车吗？
+            - generic [ref=e243] [cursor=pointer]: Are we allowed to park here?
+            - generic [ref=e244] [cursor=pointer]: Possiamo parcheggiare qui? > Abbiamo il permesso per parcheggiare qui?
+            - generic [ref=e245]: posːjạmo parkedʤạre kwị? > abːjạmo il permɛ̣sːo pɛr parkedʤạre kwị?
+        - generic [ref=e246]:
+          - generic [ref=e247]: "32"
+          - generic [ref=e248]:
+            - generic [ref=e249] [cursor=pointer]: 这个词怎么发音？
+            - generic [ref=e250] [cursor=pointer]: How is this word pronounced?
+            - generic [ref=e251] [cursor=pointer]: Come si pronuncia questa parola?
+            - generic [ref=e252]: kọme si pronụɲʧa kwɛ̣sta parɔ̣la?
+        - generic [ref=e253]:
+          - generic [ref=e254]: "33"
+          - generic [ref=e255]:
+            - generic [ref=e256] [cursor=pointer]: 这所房子上个月刷了油漆。
+            - generic [ref=e257] [cursor=pointer]: The house was painted last month.
+            - generic [ref=e258] [cursor=pointer]: La casa è stata pitturata il mese scorso.
+            - generic [ref=e259]: la kạza ɛ̣ stạta pitːurạta il mẹze skọrso.
+        - generic [ref=e260]:
+          - generic [ref=e261]: "34"
+          - generic [ref=e262]:
+            - generic [ref=e263] [cursor=pointer]: 我的手机几天前被盗了。
+            - generic [ref=e264] [cursor=pointer]: My phone was stolen a few days ago.
+            - generic [ref=e265] [cursor=pointer]: Il mio telefono è stato rubato qualche giorno fa.
+            - generic [ref=e266]: il mịo telɛ̣fono ɛ̣ stạto rubạto kwạlke ʤọrno fa.
+        - generic [ref=e267]:
+          - generic [ref=e268]: "35"
+          - generic [ref=e269]:
+            - generic [ref=e270] [cursor=pointer]: 事故中有三个人受伤。
+            - generic [ref=e271] [cursor=pointer]: Three people were injured in the accident.
+            - generic [ref=e272] [cursor=pointer]: Tre persone sono rimaste ferite durante l'incidente.
+            - generic [ref=e273]: trɛ persọne sọno rimạste ferịte durạnte liɲʧidɛ̣nte.
+        - generic [ref=e274]:
+          - generic [ref=e275]: "36"
+          - generic [ref=e276]:
+            - generic [ref=e277] [cursor=pointer]: 这座桥是什么时候建造的？
+            - generic [ref=e278] [cursor=pointer]: When was this bridge built?
+            - generic [ref=e279] [cursor=pointer]: Quando è stato costruito questo ponte?
+            - generic [ref=e280]: kwạndo ɛ̣ stạto kostrwịto kwɛ̣sto pọnte?
+        - generic [ref=e281]:
+          - generic [ref=e282]: "37"
+          - generic [ref=e283]:
+            - generic [ref=e284] [cursor=pointer]: 噪声没有把我吵醒。
+            - generic [ref=e285] [cursor=pointer]: I wasn't woken up by the noise.
+            - generic [ref=e286] [cursor=pointer]: Non sono stato svegliato dal rumore.
+            - generic [ref=e287]: non sọno stạto sveʎːjạto dal rumọre.
+        - generic [ref=e288]:
+          - generic [ref=e289]: "38"
+          - generic [ref=e290]:
+            - generic [ref=e291] [cursor=pointer]: 这些窗户是怎么打破的？
+            - generic [ref=e292] [cursor=pointer]: How were these windows broken?
+            - generic [ref=e293] [cursor=pointer]: Come sono state rotte queste finestre?
+            - generic [ref=e294]: kọme sọno stạte rọtːe kwɛ̣ste finɛ̣stre?
+        - generic [ref=e295]:
+          - generic [ref=e296]: "39"
+          - generic [ref=e297]:
+            - generic [ref=e298] [cursor=pointer]: 上周你被邀请去阿德里安的派对了吗？
+            - generic [ref=e299] [cursor=pointer]: Were you invited to Adrian's party last week?
+            - generic [ref=e300] [cursor=pointer]: Settimana scorsa, sei stato invitato alla festa di Adriano?
+            - generic [ref=e301]: setːimạna skọrsa, sɛ̣j stạto invitạto ạlːa fɛ̣sta di adrjạno?
+        - generic [ref=e302]:
+          - generic [ref=e303]: "40"
+          - generic [ref=e304]:
+            - generic [ref=e305] [cursor=pointer]: 足球在世界上大多数国家都踢。
+            - generic [ref=e306] [cursor=pointer]: Football is played in most countries of the world.
+            - generic [ref=e307] [cursor=pointer]: Il calcio è praticato nella maggior parte dei paesi del mondo.
+            - generic [ref=e308]: il kạlʧo ɛ̣ pratikạto nɛ̣lːa madʤọr pạrte dẹj paẹzi dɛl mọndo.
+        - generic [ref=e309]:
+          - generic [ref=e310]: "41"
+          - generic [ref=e311]:
+            - generic [ref=e312] [cursor=pointer]: 为什么邮件发错了地址？
+            - generic [ref=e313] [cursor=pointer]: Why did the email get sent to the wrong address?
+            - generic [ref=e314] [cursor=pointer]: Perché la mail è stata inviata all'indirizzo sbagliato?
+            - generic [ref=e315]: perkɛ̣ la mạil ɛ̣ stạta invjạt‿ alːindirịʦːo zbaʎːjạto?
+        - generic [ref=e316]:
+          - generic [ref=e317]: "42"
+          - generic [ref=e318]:
+            - generic [ref=e319] [cursor=pointer]: 车库是修车的地方。
+            - generic [ref=e320] [cursor=pointer]: A garage is a place where cars are repaired.
+            - generic [ref=e321] [cursor=pointer]: L'autofficina è il luogo dove vengono riparate le macchine.
+            - generic [ref=e322]: lawtofːiʧịna ɛ̣ il lwɔ̣ɡo dọve vẹŋɡono riparạte le mạkːine.
+        - generic [ref=e323]:
+          - generic [ref=e324]: "43"
+          - generic [ref=e325]:
+            - generic [ref=e326] [cursor=pointer]: 你在哪里出生的？
+            - generic [ref=e327] [cursor=pointer]: Where were you born?
+            - generic [ref=e328] [cursor=pointer]: Dove sei nato?
+            - generic [ref=e329]: dọve sɛ̣j nạto?
+        - generic [ref=e330]:
+          - generic [ref=e331]: "44"
+          - generic [ref=e332]:
+            - generic [ref=e333] [cursor=pointer]: 瑞士有多少种语言？
+            - generic [ref=e334] [cursor=pointer]: How many languages are spoken in Switzerland?
+            - generic [ref=e335] [cursor=pointer]: Quante lingue si parlano in Svizzera?
+            - generic [ref=e336]: kwạnte lịŋɡwe si pạrlano in svịʦːera?
+        - generic [ref=e337]:
+          - generic [ref=e338]: "45"
+          - generic [ref=e339]:
+            - generic [ref=e340] [cursor=pointer]: 有人闯进了我们的房子，但没东西被偷。
+            - generic [ref=e341] [cursor=pointer]: Somebody broke into our house, but nothing was stolen.
+            - generic [ref=e342] [cursor=pointer]: Qualcuno si è introdotto nella nostra casa, ma non è stato rubato niente.
+            - generic [ref=e343]: kwalkụno si ɛ̣ introdọtːo nɛ̣lːa nọstra kạza, ma non ɛ̣ stạto rubạto njɛ̣nte.
+        - generic [ref=e344]:
+          - generic [ref=e345]: "46"
+          - generic [ref=e346]:
+            - generic [ref=e347] [cursor=pointer]: 自行车是什么时候发明的？
+            - generic [ref=e348] [cursor=pointer]: When was the bicycle invented?
+            - generic [ref=e349] [cursor=pointer]: Quando è stata inventata la bicicletta?
+            - generic [ref=e350]: kwạndo ɛ̣ stạta inventạta la biʧiklɛ̣tːa?
+        - generic [ref=e351]:
+          - generic [ref=e352]: "47"
+          - generic [ref=e353]:
+            - generic [ref=e354] [cursor=pointer]: 我昨天看到了一起事故。有两个人被送进了医院。
+            - generic [ref=e355] [cursor=pointer]: I saw an accident yesterday. Two people were taken to the hospital.
+            - generic [ref=e356] [cursor=pointer]: Ho visto un incidente ieri. Due persone sono state portate all'ospedale.
+            - generic [ref=e357]: ɔ vịsto un iɲʧidɛ̣nte jẹri. dụe persọne sọno stạte portạte alːospedạle.
+        - generic [ref=e358]:
+          - generic [ref=e359]: "48"
+          - generic [ref=e360]:
+            - generic [ref=e361] [cursor=pointer]: 纸是由木头做的。
+            - generic [ref=e362] [cursor=pointer]: Paper is made from wood.
+            - generic [ref=e363] [cursor=pointer]: La carta viene ricavata dal legno.
+            - generic [ref=e364]: la kạrta vjẹne rikavạta dal lẹɲːo.
+        - generic [ref=e365]:
+          - generic [ref=e366]: "49"
+          - generic [ref=e367]:
+            - generic [ref=e368] [cursor=pointer]: 上周酒店发生了火灾。有两个房间被损坏了。
+            - generic [ref=e369] [cursor=pointer]: There was a fire at the hotel last week. Two of the rooms were damaged.
+            - generic [ref=e370] [cursor=pointer]: C'è stato un incendio all'albergo la settimana scorsa. Due [delle] camere sono state danneggiate.
+            - generic [ref=e371]: ʧɛ̣ stạto un iɲʧɛ̣ndjo alːalbɛ̣rɡo la setːimạna skọrsa. dụe [dɛ̣lːe] kạmere sọno stạte danːedʤạte.
+        - generic [ref=e372]:
+          - generic [ref=e373]: "50"
+          - generic [ref=e374]:
+            - generic [ref=e375] [cursor=pointer]: 你从哪里得到这张照片的？——是我的一个朋友给我的。
+            - generic [ref=e376] [cursor=pointer]: Where did you get this picture? — It was given to me by a friend of mine.
+            - generic [ref=e377] [cursor=pointer]: Dove hai preso questa foto? — Me l'ha data un amico.
+            - generic [ref=e378]: dọve ạj prẹzo kwɛ̣sta fọto? — mɛ la dạta un amịko.
+        - generic [ref=e379]:
+          - generic [ref=e380]: "51"
+          - generic [ref=e381]:
+            - generic [ref=e382] [cursor=pointer]: 许多英国节目在美国电视上播出。
+            - generic [ref=e383] [cursor=pointer]: Many British programs are shown on American television.
+            - generic [ref=e384] [cursor=pointer]: Molti programmi inglesi sono trasmessi dalla televisione americana.
+            - generic [ref=e385]: mọlti proɡrạmː‿ inɡlẹzi sọno trasmɛ̣sːi dạlːa televizjọne amerikạna.
+        - generic [ref=e386]:
+          - generic [ref=e387]: "52"
+          - generic [ref=e388]:
+            - generic [ref=e389] [cursor=pointer]: 阿列克谢和阿纳斯塔西娅去婚礼了吗？——没有，他们没被邀请。
+            - generic [ref=e390] [cursor=pointer]: Did Aleksey and Anastasia go to the wedding? — No, they weren't invited.
+            - generic [ref=e391] [cursor=pointer]: Aleksey e Anastasia sono andati al matrimonio? — No, non erano invitati.
+            - generic [ref=e392]: (…) e anastạzja sọno andạti al matrimɔ̣njo? — nɔ, non ẹrano invitạti.
+        - generic [ref=e393]:
+          - generic [ref=e394]: "53"
+          - generic [ref=e395]:
+            - generic [ref=e396] [cursor=pointer]: 这部电影有多老了？——它是1965年制作的。
+            - generic [ref=e397] [cursor=pointer]: How old is this movie? — It was made in nineteen sixty-five (1965).
+            - generic [ref=e398] [cursor=pointer]: Quanti anni ha questo film? — È stato girato nel millenovecentosessantacinque (1965).
+            - generic [ref=e399]: kwạnti ạnːi a kwɛ̣sto film? — ɛ̣ stạto ʤirạto nɛl milːenoveʧentozesːantaʧịŋkwe ().
+        - generic [ref=e400]:
+          - generic [ref=e401]: "54"
+          - generic [ref=e402]:
+            - generic [ref=e403] [cursor=pointer]: 我的车上周被偷了，但第二天警察找到了它。
+            - generic [ref=e404] [cursor=pointer]: My car was stolen last week, but the next day it was found by the police.
+            - generic [ref=e405] [cursor=pointer]: La mia macchina è stata rubata settimana scorsa, ma il giorno seguente è stata ritrovata dalla polizia.
+            - generic [ref=e406]: la mịa mạkːina ɛ̣ stạta rubạta setːimạna skọrsa, ma il ʤọrno seɡwɛ̣nt‿ ɛ̣ stạta ritrovạta dạlːa poliʦịa.
+        - generic [ref=e407]:
+          - generic [ref=e408]: "55"
+          - generic [ref=e409]:
+            - generic [ref=e410] [cursor=pointer]: 阿图罗出生在哈瓦那。
+            - generic [ref=e411] [cursor=pointer]: Arturo was born in Havana.
+            - generic [ref=e412] [cursor=pointer]: Arturo è nato all'Havana.
+            - generic [ref=e413]: artụro ɛ̣ nạto alːavạna.
+        - generic [ref=e414]:
+          - generic [ref=e415]: "56"
+          - generic [ref=e416]:
+            - generic [ref=e417] [cursor=pointer]: 安娜出生在罗马。
+            - generic [ref=e418] [cursor=pointer]: Anna was born in Rome.
+            - generic [ref=e419] [cursor=pointer]: Anna è nata a Roma.
+            - generic [ref=e420]: ạnːa ɛ̣ nạt‿ a rọma.
+        - generic [ref=e421]:
+          - generic [ref=e422]: "57"
+          - generic [ref=e423]:
+            - generic [ref=e424] [cursor=pointer]: 她的父母出生在里约热内卢。
+            - generic [ref=e425] [cursor=pointer]: Her parents were born in Rio de Janeiro.
+            - generic [ref=e426] [cursor=pointer]: I suoi genitori sono nati a Rio de Janeiro.
+            - generic [ref=e427]: i swɔ̣j ʤenitọri sọno nạti a (…) (…) (…).
+        - generic [ref=e428]:
+          - generic [ref=e429]: "58"
+          - generic [ref=e430]:
+            - generic [ref=e431] [cursor=pointer]: 我出生在伦敦。
+            - generic [ref=e432] [cursor=pointer]: I was born in London.
+            - generic [ref=e433] [cursor=pointer]: Io sono nato a Londra.
+            - generic [ref=e434]: ịo sọno nạto a lọndra.
+        - generic [ref=e435]:
+          - generic [ref=e436]: "59"
+          - generic [ref=e437]:
+            - generic [ref=e438] [cursor=pointer]: 我妈妈出生在巴黎。
+            - generic [ref=e439] [cursor=pointer]: My mother was born in Paris.
+            - generic [ref=e440] [cursor=pointer]: Mia mamma è nata a Parigi.
+            - generic [ref=e441]: mịa mạmːa ɛ̣ nạt‿ a parịʤi.
+        - generic [ref=e442]:
+          - generic [ref=e443]: "60"
+          - generic [ref=e444]:
+            - generic [ref=e445] [cursor=pointer]: 有人在刷门。门正在被刷。
+            - generic [ref=e446] [cursor=pointer]: Somebody is painting the door. The door is being painted.
+            - generic [ref=e447] [cursor=pointer]: Qualcuno sta pitturando la porta. La porta viene verniciata.
+            - generic [ref=e448]: kwalkụno sta pitːurạndo la pɔ̣rta. la pɔ̣rta vjẹne verniʧạta.
+        - generic [ref=e449]:
+          - generic [ref=e450]: "61"
+          - generic [ref=e451]:
+            - generic [ref=e452] [cursor=pointer]: 我的汽车在修理厂，正在修。
+            - generic [ref=e453] [cursor=pointer]: My car is at the garage. It's being repaired.
+            - generic [ref=e454] [cursor=pointer]: La mia macchina è in officina. È in riparazione.
+            - generic [ref=e455]: la mịa mạkːina ɛ̣ in ofːiʧịna. ɛ̣ in riparaʦjọne.
+        - generic [ref=e456]:
+          - generic [ref=e457]: "62"
+          - generic [ref=e458]:
+            - generic [ref=e459] [cursor=pointer]: 公园对面正在建一些新房子。
+            - generic [ref=e460] [cursor=pointer]: Some new houses are being built across from the park.
+            - generic [ref=e461] [cursor=pointer]: Di fronte al parco, stanno costruendo alcune case nuove.
+            - generic [ref=e462]: di frọnte al pạrko, stạnːo kostrwɛ̣ndo alkụne kạze nwɔ̣ve.
+        - generic [ref=e463]:
+          - generic [ref=e464]: "63"
+          - generic [ref=e465]:
+            - generic [ref=e466] [cursor=pointer]: 办公室现在正在打扫。
+            - generic [ref=e467] [cursor=pointer]: The office is being cleaned right now.
+            - generic [ref=e468] [cursor=pointer]: Si sta pulendo l'ufficio in questo momento.
+            - generic [ref=e469]: si sta pulɛ̣ndo lufːịʧo in kwɛ̣sto momɛ̣nto.
+        - generic [ref=e470]:
+          - generic [ref=e471]: "64"
+          - generic [ref=e472]:
+            - generic [ref=e473] [cursor=pointer]: 办公室每天都打扫。
+            - generic [ref=e474] [cursor=pointer]: The office is cleaned every day.
+            - generic [ref=e475] [cursor=pointer]: L'ufficio viene pulito tutti i giorni.
+            - generic [ref=e476]: lufːịʧo vjẹne pulịto tụtː‿ i ʤọrni.
+        - generic [ref=e477]:
+          - generic [ref=e478]: "65"
+          - generic [ref=e479]:
+            - generic [ref=e480] [cursor=pointer]: 在美国，足球比赛通常在周末进行，但下个周末没有大型比赛。
+            - generic [ref=e481] [cursor=pointer]: In the United States, football games are usually played on the weekends, but no big games are being played next weekend.
+            - generic [ref=e482] [cursor=pointer]: Negli Stati Uniti, le partite di calcio sono giocate, solitamente, nei fine settimana, ma non si giocheranno partite importanti nel prossimo weekend.
+            - generic [ref=e483]: nɛ̣ʎːi stạti unịti, le partịte di kạlʧo sọno ʤokạte, solitamɛ̣nte, nɛ̣j fịne setːimạna, ma non si ʤokerạnːo partịte importạnti nɛl prɔ̣sːimo (…).
+        - generic [ref=e484]:
+          - generic [ref=e485]: "66"
+          - generic [ref=e486]:
+            - generic [ref=e487] [cursor=pointer]: 有人把门漆了。> 门已经被漆了。
+            - generic [ref=e488] [cursor=pointer]: Somebody has painted the door. > The door has been painted.
+            - generic [ref=e489] [cursor=pointer]: Qualcuno ha pitturato la porta. > La porta è stata pitturata.
+            - generic [ref=e490]: kwalkụno a pitːurạto la pɔ̣rta. la pɔ̣rta ɛ̣ stạta pitːurạta.
+        - generic [ref=e491]:
+          - generic [ref=e492]: "67"
+          - generic [ref=e493]:
+            - generic [ref=e494] [cursor=pointer]: 有人偷了我的钥匙。> 我的钥匙被偷了。
+            - generic [ref=e495] [cursor=pointer]: Somebody has stolen my key. > My key has been stolen.
+            - generic [ref=e496] [cursor=pointer]: Qualcuno ha rubato la mia chiave. > La mia chiave è stata rubata.
+            - generic [ref=e497]: kwalkụno a rubạto la mịa kjạve. la mịa kjạv‿ ɛ̣ stạta rubạta.
+        - generic [ref=e498]:
+          - generic [ref=e499]: "68"
+          - generic [ref=e500]:
+            - generic [ref=e501] [cursor=pointer]: 有人偷了我的钥匙。> 我的钥匙被偷了。
+            - generic [ref=e502] [cursor=pointer]: Somebody has stolen my keys. > My keys have been stolen.
+            - generic [ref=e503] [cursor=pointer]: Qualcuno ha rubato le mie chiavi. > Le mie chiavi sono state rubate.
+            - generic [ref=e504]: kwalkụno a rubạto le mịe kjạvi. le mịe kjạvi sọno stạte rubạte.
+        - generic [ref=e505]:
+          - generic [ref=e506]: "69"
+          - generic [ref=e507]:
+            - generic [ref=e508] [cursor=pointer]: 没有人邀请我参加派对。> 我没有被邀请参加派对。
+            - generic [ref=e509] [cursor=pointer]: Nobody has invited me to the party. > I haven't been invited to the party.
+            - generic [ref=e510] [cursor=pointer]: Nessuno mi ha invitato alla festa. > Non sono stato (♀stata) invitato (♀invitata) alla festa.
+            - generic [ref=e511]: nesːụno mi a invitạto ạlːa fɛ̣sta. non sọno stạto (♀stạta) invitạto (♀invitạta) ạlːa fɛ̣sta.
+        - generic [ref=e512]:
+          - generic [ref=e513]: "70"
+          - generic [ref=e514]:
+            - generic [ref=e515] [cursor=pointer]: 这件衬衫有人洗了吗？> 这件衬衫洗了吗？
+            - generic [ref=e516] [cursor=pointer]: Has somebody washed this shirt? > Has this shirt been washed?
+            - generic [ref=e517] [cursor=pointer]: Qualcuno ha lavato questa maglietta? > Questa maglietta è stata lavata?
+            - generic [ref=e518]: kwalkụno a lavạto kwɛ̣sta maʎːjɛ̣tːa? kwɛ̣sta maʎːjɛ̣tːa ɛ̣ stạta lavạta?
+        - generic [ref=e519]:
+          - generic [ref=e520]: "71"
+          - generic [ref=e521]:
+            - generic [ref=e522] [cursor=pointer]: 房间不再脏了。已经打扫过了。
+            - generic [ref=e523] [cursor=pointer]: The room isn't dirty anymore. It's been cleaned.
+            - generic [ref=e524] [cursor=pointer]: La camera non è più sporca. È stata pulita.
+            - generic [ref=e525]: la kạmera non ɛ̣ piụ spọrka. ɛ̣ stạta pulịta.
+        - generic [ref=e526]:
+          - generic [ref=e527]: "72"
+          - generic [ref=e528]:
+            - generic [ref=e529] [cursor=pointer]: 房间昨天打扫了。
+            - generic [ref=e530] [cursor=pointer]: The room was cleaned yesterday.
+            - generic [ref=e531] [cursor=pointer]: La camera è stata pulita ieri.
+            - generic [ref=e532]: la kạmera ɛ̣ stạta pulịta jẹri.
+        - generic [ref=e533]:
+          - generic [ref=e534]: "73"
+          - generic [ref=e535]:
+            - generic [ref=e536] [cursor=pointer]: 我找不到我的钥匙了。我觉得它们被偷了。
+            - generic [ref=e537] [cursor=pointer]: I can't find my keys. I think they've been stolen.
+            - generic [ref=e538] [cursor=pointer]: Non riesco a trovare le chiavi. Penso [che] siano state rubate.
+            - generic [ref=e539]: non rjẹsko a trovạre le kjạvi. pẹnso [ke] sịano stạte rubạte.
+        - generic [ref=e540]:
+          - generic [ref=e541]: "74"
+          - generic [ref=e542]:
+            - generic [ref=e543] [cursor=pointer]: 我的钥匙上周被偷了。
+            - generic [ref=e544] [cursor=pointer]: My keys were stolen last week.
+            - generic [ref=e545] [cursor=pointer]: Le mie chiavi sono state rubate la settimana scorsa.
+            - generic [ref=e546]: le mịe kjạvi sọno stạte rubạte la setːimạna skọrsa.
+        - generic [ref=e547]:
+          - generic [ref=e548]: "75"
+          - generic [ref=e549]:
+            - generic [ref=e550] [cursor=pointer]: 汽车正在修理。> 汽车正在被修理。
+            - generic [ref=e551] [cursor=pointer]: The car's being repaired. > The car's getting repaired.
+            - generic [ref=e552] [cursor=pointer]: La macchina è a riparare. > La macchina viene riparata.
+            - generic [ref=e553]: la mạkːina ɛ̣ a riparạre. la mạkːina vjẹne riparạta.
+        - generic [ref=e554]:
+          - generic [ref=e555]: "76"
+          - generic [ref=e556]:
+            - generic [ref=e557] [cursor=pointer]: 一座桥正在建造。> 一座桥正在被建造。
+            - generic [ref=e558] [cursor=pointer]: A bridge is being built. > A bridge is getting built.
+            - generic [ref=e559] [cursor=pointer]: Un ponte è in costruzione. > Viene costruito un ponte.
+            - generic [ref=e560]: un pọnt‿ ɛ̣ in kostruʦjọne. vjẹne kostrwịto un pọnte.
+        - generic [ref=e561]:
+          - generic [ref=e562]: "77"
+          - generic [ref=e563]:
+            - generic [ref=e564] [cursor=pointer]: 窗户正在被清洗。> 窗户正在被清洗。
+            - generic [ref=e565] [cursor=pointer]: The windows are being washed. > The windows are getting washed.
+            - generic [ref=e566] [cursor=pointer]: Stanno lavando le finestre. > Le finestre vengono lavate.
+            - generic [ref=e567]: stạnːo lavạndo le finɛ̣stre. le finɛ̣stre vẹŋɡono lavạte.
+        - generic [ref=e568]:
+          - generic [ref=e569]: "78"
+          - generic [ref=e570]:
+            - generic [ref=e571] [cursor=pointer]: 草正在被割。> 草正在被割。
+            - generic [ref=e572] [cursor=pointer]: The grass is being cut. > The grass is getting cut.
+            - generic [ref=e573] [cursor=pointer]: Si sta tagliando l'erba. > Viene tagliata l'erba.
+            - generic [ref=e574]: si sta taʎːjạndo lɛ̣rba. vjẹne taʎːjạta lɛ̣rba.
+        - generic [ref=e575]:
+          - generic [ref=e576]: "79"
+          - generic [ref=e577]:
+            - generic [ref=e578] [cursor=pointer]: 办公室正在被打扫。> 办公室正在被打扫。
+            - generic [ref=e579] [cursor=pointer]: The office is being cleaned. > The office is getting cleaned.
+            - generic [ref=e580] [cursor=pointer]: Stanno lavando l'ufficio. > L'ufficio viene lavato.
+            - generic [ref=e581]: stạnːo lavạndo lufːịʧo. lufːịʧo vjẹne lavạto.
+        - generic [ref=e582]:
+          - generic [ref=e583]: "80"
+          - generic [ref=e584]:
+            - generic [ref=e585] [cursor=pointer]: 衬衫已经熨过了。> 衬衫被熨过了。
+            - generic [ref=e586] [cursor=pointer]: The shirts have been ironed. > The shirts got ironed.
+            - generic [ref=e587] [cursor=pointer]: Le magliette sono state stirate.
+            - generic [ref=e588]: le maʎːjɛ̣tːe sọno stạte stirạte.
+        - generic [ref=e589]:
+          - generic [ref=e590]: "81"
+          - generic [ref=e591]:
+            - generic [ref=e592] [cursor=pointer]: 窗户破了。
+            - generic [ref=e593] [cursor=pointer]: The window's been broken. > The window got broken.
+            - generic [ref=e594] [cursor=pointer]: La finestra è stata rotta. > La finestra si è rotta.
+            - generic [ref=e595]: la finɛ̣stra ɛ̣ stạta rọtːa. la finɛ̣stra si ɛ̣ rọtːa.
+        - generic [ref=e596]:
+          - generic [ref=e597]: "82"
+          - generic [ref=e598]:
+            - generic [ref=e599] [cursor=pointer]: 屋顶正在修。
+            - generic [ref=e600] [cursor=pointer]: The roof is being repaired. > The roof is getting repaired.
+            - generic [ref=e601] [cursor=pointer]: Il tetto è in riparazione. > Il tetto viene riparato.
+            - generic [ref=e602]: il tɛ̣tːo ɛ̣ in riparaʦjọne. il tɛ̣tːo vjẹne riparạto.
+        - generic [ref=e603]:
+          - generic [ref=e604]: "83"
+          - generic [ref=e605]:
+            - generic [ref=e606] [cursor=pointer]: 车子损坏了。
+            - generic [ref=e607] [cursor=pointer]: The car's been damaged. > The car got damaged.
+            - generic [ref=e608] [cursor=pointer]: La macchina è stata danneggiata. > La macchina ha riportato dei danni.
+            - generic [ref=e609]: la mạkːina ɛ̣ stạta danːedʤạta. la mạkːin‿ a riportạto dẹj dạnːi.
+        - generic [ref=e610]:
+          - generic [ref=e611]: "84"
+          - generic [ref=e612]:
+            - generic [ref=e613] [cursor=pointer]: 房子正在被拆。
+            - generic [ref=e614] [cursor=pointer]: The houses are being torn down. > The houses are getting torn down.
+            - generic [ref=e615] [cursor=pointer]: Le case vengono demolite.
+            - generic [ref=e616]: le kạze vẹŋɡono demolịte.
+        - generic [ref=e617]:
+          - generic [ref=e618]: "85"
+          - generic [ref=e619]:
+            - generic [ref=e620] [cursor=pointer]: 树被砍倒了。
+            - generic [ref=e621] [cursor=pointer]: The trees have been cut down. > The trees got cut down.
+            - generic [ref=e622] [cursor=pointer]: Gli alberi sono stati tagliati.
+            - generic [ref=e623]: ʎːi ạlberi sọno stạti taʎːjạti.
+        - generic [ref=e624]:
+          - generic [ref=e625]: "86"
+          - generic [ref=e626]:
+            - generic [ref=e627] [cursor=pointer]: 他们被邀请去参加派对。
+            - generic [ref=e628] [cursor=pointer]: They've been invited to a party. > They got invited to a party.
+            - generic [ref=e629] [cursor=pointer]: Sono stati invitati alla festa.
+            - generic [ref=e630]: sọno stạt‿ invitạti ạlːa fɛ̣sta.
+        - generic [ref=e631]:
+          - generic [ref=e632]: "87"
+          - generic [ref=e633]:
+            - generic [ref=e634] [cursor=pointer]: 我现在不能用办公室，它在刷漆。
+            - generic [ref=e635] [cursor=pointer]: I can't use my office right now. It's being painted.
+            - generic [ref=e636] [cursor=pointer]: Non posso usare il mio ufficio in questo momento. Lo si sta pitturando.
+            - generic [ref=e637]: non pɔ̣sːo uzạre il mịo ufːịʧo in kwɛ̣sto momɛ̣nto. lo si sta pitːurạndo.
+        - generic [ref=e638]:
+          - generic [ref=e639]: "88"
+          - generic [ref=e640]:
+            - generic [ref=e641] [cursor=pointer]: 我们没去派对，没被邀请。
+            - generic [ref=e642] [cursor=pointer]: We didn't go to the party. We weren't invited.
+            - generic [ref=e643] [cursor=pointer]: Non siamo andati alla festa. Non eravamo invitati.
+            - generic [ref=e644]: non sjạmo andạti ạlːa fɛ̣sta. non eravạmo invitạti.
+        - generic [ref=e645]:
+          - generic [ref=e646]: "89"
+          - generic [ref=e647]:
+            - generic [ref=e648] [cursor=pointer]: 洗衣机坏了，现在修好了。
+            - generic [ref=e649] [cursor=pointer]: The washing machine was broken. It's been repaired now.
+            - generic [ref=e650] [cursor=pointer]: La lavatrice era rotta. È stata riparata adesso.
+            - generic [ref=e651]: la lavatrịʧ‿ ẹra rọtːa. ɛ̣ stạta riparạt‿ adɛ̣sːo.
+        - generic [ref=e652]:
+          - generic [ref=e653]: "90"
+          - generic [ref=e654]:
+            - generic [ref=e655] [cursor=pointer]: 洗衣机昨天下午正在修。
+            - generic [ref=e656] [cursor=pointer]: The washing machine was getting repaired yesterday afternoon.
+            - generic [ref=e657] [cursor=pointer]: Ieri pomeriggio, la lavatrice era in riparazione.
+            - generic [ref=e658]: jẹri pomerịdʤo, la lavatrịʧ‿ ẹra in riparaʦjọne.
+        - generic [ref=e659]:
+          - generic [ref=e660]: "91"
+          - generic [ref=e661]:
+            - generic [ref=e662] [cursor=pointer]: 工厂是制造东西的地方。
+            - generic [ref=e663] [cursor=pointer]: A factory is a place where things are made.
+            - generic [ref=e664] [cursor=pointer]: Una fabbrica è un luogo dove si producono le cose.
+            - generic [ref=e665]: ụna fạbːrika ɛ̣ un lwɔ̣ɡo dọve si prodụkono le kɔ̣ze.
+        - generic [ref=e666]:
+          - generic [ref=e667]: "92"
+          - generic [ref=e668]:
+            - generic [ref=e669] [cursor=pointer]: 这些房子多大了？什么时候建的？
+            - generic [ref=e670] [cursor=pointer]: How old are these houses? When were they built?
+            - generic [ref=e671] [cursor=pointer]: Quanti anni hanno queste case? Quando sono state costruite?
+            - generic [ref=e672]: kwạnti ạnːi ạnːo kwɛ̣ste kạze? kwạndo sọno stạte kostrwịte?
+        - generic [ref=e673]:
+          - generic [ref=e674]: "93"
+          - generic [ref=e675]:
+            - generic [ref=e676] [cursor=pointer]: 现在电脑在用吗？——是的，博里斯在用。
+            - generic [ref=e677] [cursor=pointer]: Is the computer being used at the moment? — Yes, Boris is using it.
+            - generic [ref=e678] [cursor=pointer]: Il computer è utilizzato in questo momento? — Sì. Boris lo sta usando.
+            - generic [ref=e679]: il kompjụter ɛ̣ utiliʦːạto in kwɛ̣sto momɛ̣nto? sị. (…) lo sta uzạndo.
+        - generic [ref=e680]:
+          - generic [ref=e681]: "94"
+          - generic [ref=e682]:
+            - generic [ref=e683] [cursor=pointer]: 我以前从没见过这些花，它们叫什么？
+            - generic [ref=e684] [cursor=pointer]: I've never seen these flowers before. What are they called?
+            - generic [ref=e685] [cursor=pointer]: Non ho mai visto questi fiori prima d'ora. Come si chiamano?
+            - generic [ref=e686]: non ɔ mạj vịsto kwɛ̣sti fjọri prịma dọra. kọme si kjạmano?
+        - generic [ref=e687]:
+          - generic [ref=e688]: "95"
+          - generic [ref=e689]:
+            - generic [ref=e690] [cursor=pointer]: 我的太阳镜昨天在海滩上被偷了。
+            - generic [ref=e691] [cursor=pointer]: My sunglasses were stolen at the beach yesterday.
+            - generic [ref=e692] [cursor=pointer]: I miei occhiali da sole sono stati rubati ieri in spiaggia.
+            - generic [ref=e693]: i mjɛ̣j okːjạli da sọle sọno stạti rubạti jẹri in spjạdʤa.
+        - generic [ref=e694]:
+          - generic [ref=e695]: "96"
+          - generic [ref=e696]:
+            - generic [ref=e697] [cursor=pointer]: 桥被封闭了，上周坏了，还没修。
+            - generic [ref=e698] [cursor=pointer]: The bridge is closed. It got damaged last week, and it hasn't been repaired yet.
+            - generic [ref=e699] [cursor=pointer]: Il ponte è chiuso. È stato danneggiato la settimana scorsa e non è ancora stato riparato.
+            - generic [ref=e700]: il pọnt‿ ɛ̣ kiụzo. ɛ̣ stạto danːedʤạto la setːimạna skọrsa e non ɛ̣ aŋkọra stạto riparạto.
+        - generic [ref=e701]:
+          - generic [ref=e702]: "97"
+          - generic [ref=e703]:
+            - generic [ref=e704] [cursor=pointer]: 还没修好。
+            - generic [ref=e705] [cursor=pointer]: It hasn't gotten repaired yet.
+            - generic [ref=e706] [cursor=pointer]: Non è ancora stato riparato.
+            - generic [ref=e707]: non ɛ̣ aŋkọra stạto riparạto.
+        - generic [ref=e708]:
+          - generic [ref=e709]: "98"
+          - generic [ref=e710]:
+            - generic [ref=e711] [cursor=pointer]: 请安静点，我在工作。
+            - generic [ref=e712] [cursor=pointer]: Please be quiet. I'm working.
+            - generic [ref=e713] [cursor=pointer]: Fai silenzio per favore. Sto lavorando.
+            - generic [ref=e714]: fạj silɛ̣nʦjo pɛr favọre. stɔ lavorạndo.
+        - generic [ref=e715]:
+          - generic [ref=e716]: "99"
+          - generic [ref=e717]:
+            - generic [ref=e718] [cursor=pointer]: 现在下不了雨。
+            - generic [ref=e719] [cursor=pointer]: It isn't raining right now.
+            - generic [ref=e720] [cursor=pointer]: Adesso, non sta piovendo.
+            - generic [ref=e721]: adɛ̣sːo, non sta pjovɛ̣ndo.
+        - generic [ref=e722]:
+          - generic [ref=e723]: "100"
+          - generic [ref=e724]:
+            - generic [ref=e725] [cursor=pointer]: 你今晚做什么？
+            - generic [ref=e726] [cursor=pointer]: What are you doing tonight?
+            - generic [ref=e727] [cursor=pointer]: Che cosa fai stasera?
+            - generic [ref=e728]: ke kɔ̣za fạj stasẹra?
+      - link "下一课 →" [ref=e730] [cursor=pointer]:
+        - /url: "#/lesson/G2-L02"
+    - contentinfo [ref=e731]: Glossika Italian Fluency 1–3 · 中英意三语对照学习站 · 发音仅来自上传的原声 mp3

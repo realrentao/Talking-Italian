@@ -18,6 +18,7 @@
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var canFetch = typeof fetch === 'function' &&
                  typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function';
+  var playAll = { active: false, loop: false, idx: 0, rows: [] };
 
   function ensurePlayer() {
     if (!player) {
@@ -192,6 +193,8 @@
         '<h2>第 ' + li + ' 课 · 句 ' + L.range[0] + '–' + L.range[1] + '</h2>' +
         '<a class="btn" style="margin-left:auto" href="#/book/' + b + '">返回分册</a></div>' +
         '<div class="toolbar"><input id="search" class="search" placeholder="搜索中文 / 英文 / 意大利语…">' +
+        '<div class="play-ctrl"><button id="play-all" class="btn">▶ 全部播放</button>' +
+        '<button id="loop-toggle" class="btn' + (playAll.loop ? ' active' : '') + '" aria-pressed="' + (playAll.loop ? 'true' : 'false') + '">↻ 循环播放</button></div>' +
         '<div class="modes"><button data-m="all" class="active">三语</button>' +
         '<button data-m="zh-it">中意</button><button data-m="it">仅意语</button></div></div>' +
         '<div id="list">' + rows + '</div>' +
@@ -204,12 +207,23 @@
   }
 
   function bindLesson() {
+    stopPlayAll();   // 切课/重进时停掉上一课的连播
     var search = document.getElementById('search');
     search.addEventListener('input', function () {
       var q = search.value.trim().toLowerCase();
       document.querySelectorAll('#list .sent').forEach(function (el) {
         el.style.display = !q || el.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
       });
+    });
+    var playBtn = document.getElementById('play-all');
+    if (playBtn) playBtn.addEventListener('click', function () {
+      if (playAll.active) stopPlayAll(); else startPlayAll();
+    });
+    var loopBtn = document.getElementById('loop-toggle');
+    if (loopBtn) loopBtn.addEventListener('click', function () {
+      playAll.loop = !playAll.loop;
+      loopBtn.classList.toggle('active', playAll.loop);
+      loopBtn.setAttribute('aria-pressed', playAll.loop ? 'true' : 'false');
     });
     document.querySelectorAll('.modes button').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -225,8 +239,78 @@
     });
   }
 
+  // ---- 每课 100 句连播：依次播放意大利语原声，循环默认关闭 ----
+  function clearPlaying() {
+    document.querySelectorAll('#list .line.playing').forEach(function (x) { x.classList.remove('playing'); });
+    document.querySelectorAll('#list .sent.speaking').forEach(function (x) { x.classList.remove('speaking'); });
+  }
+
+  function setPlaying(el) {
+    clearPlaying();
+    var row = el.closest ? el.closest('.sent') : null;
+    if (row) row.classList.add('speaking');
+    el.classList.add('playing');
+    if (row && row.scrollIntoView) {
+      try { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function playSeq() {
+    if (!playAll.active) return;
+    var rows = playAll.rows;
+    if (playAll.idx >= rows.length) {
+      if (!playAll.loop) { stopPlayAll(); return; }
+      playAll.idx = 0;
+    }
+    // 找下一句有意大利语原声且可见的句子
+    while (playAll.idx < rows.length) {
+      var row = rows[playAll.idx++];
+      if (row.style.display === 'none') continue;
+      var el = row.querySelector('.it[data-audio]');
+      if (!el) continue;
+      setPlaying(el);
+      var src = el.getAttribute('data-audio');
+      var url = blobUrls[src] || src;
+      enqueue(src);
+      var a = ensurePlayer();
+      try { a.pause(); } catch (e) {}
+      if (a.src !== url) a.src = url;
+      currentSrc = src;
+      try { a.currentTime = 0; } catch (e) {}
+      a.onended = playSeq;
+      a.onerror = playSeq;
+      var p = a.play();
+      if (p && p.catch) p.catch(playSeq);
+      return;
+    }
+    // 本课没有可播放原声
+    stopPlayAll();
+  }
+
+  function startPlayAll() {
+    playAll.rows = [].slice.call(document.querySelectorAll('#list .sent'));
+    playAll.idx = 0;
+    playAll.active = true;
+    var btn = document.getElementById('play-all');
+    if (btn) { btn.textContent = '⏹ 停止播放'; btn.classList.add('primary'); }
+    playSeq();
+  }
+
+  function stopPlayAll() {
+    if (!playAll.active && !playAll.idx) return;
+    playAll.active = false;
+    playAll.idx = 0;
+    playAll.rows = [];
+    var a = player;
+    if (a) { try { a.pause(); } catch (e) {} a.onended = null; a.onerror = null; }
+    clearPlaying();
+    var btn = document.getElementById('play-all');
+    if (btn) { btn.textContent = '▶ 全部播放'; btn.classList.remove('primary'); }
+  }
+
   // 只播放上传的教材原声 mp3；无 data-audio 则静默，绝不回退浏览器合成音
   window.speakEl = function (el) {
+    stopPlayAll();   // 手动点句时停止连播，避免两条音轨打架
     var src = el.getAttribute('data-audio');
     if (!src) return;
     document.querySelectorAll('#list .line.playing').forEach(function (x) { x.classList.remove('playing'); });
@@ -257,6 +341,7 @@
   }
 
   function route() {
+    stopPlayAll();   // 离开课程页（含切到总览/分册）时统一停止连播
     var hash = location.hash.replace(/^#\/?/, '');
     if (!hash) return home();
     if (hash.indexOf('book/') === 0) return bookView(+hash.split('/')[1]);

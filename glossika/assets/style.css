@@ -78,6 +78,10 @@ a{color:inherit;text-decoration:none}
 .modes button{border:0;background:transparent;padding:7px 12px;border-radius:7px;
   font-size:13px;cursor:pointer;color:var(--muted)}
 .modes button.active{background:var(--it);color:#fff;font-weight:700}
+.play-ctrl{display:flex;gap:6px}
+.play-ctrl .btn{padding:8px 13px;font-size:13px}
+.play-ctrl .btn.active{background:var(--cream);border-color:var(--gold);color:var(--it);font-weight:700}
+.play-ctrl .btn.primary{background:var(--it);color:#fff;border-color:var(--it)}
 .sent{background:var(--surface);border:1px solid var(--line);border-radius:13px;
   padding:15px 18px;margin-bottom:11px;display:grid;grid-template-columns:46px 1fr;gap:14px}
 .sent .n{color:var(--muted);font-size:13px;font-weight:700;padding-top:3px}
