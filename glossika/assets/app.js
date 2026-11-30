@@ -18,7 +18,8 @@
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var canFetch = typeof fetch === 'function' &&
                  typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function';
-  var playAll = { active: false, loop: false, idx: 0, rows: [] };
+  // 连播队列：每句按显示模式展开为多条语言音频；mode 在切换按钮时同步
+  var playAll = { active: false, loop: false, q: [], qi: 0, mode: 'all' };
 
   function ensurePlayer() {
     if (!player) {
@@ -120,7 +121,7 @@
   function loadData(book, cb) {
     if (DATA[book]) return cb(DATA[book]);
     var s = document.createElement('script');
-    s.src = 'data/book' + book + '.js?v27';
+    s.src = 'data/book' + book + '.js?v28';
     s.onload = function () { DATA[book] = window['GLOSSIKA_B' + book]; cb(DATA[book]); };
     s.onerror = function () { VIEWS.innerHTML = '<div class="wrap"><p>数据加载失败</p></div>'; };
     document.head.appendChild(s);
@@ -227,6 +228,9 @@
     });
     document.querySelectorAll('.modes button').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        // 连播中切模式：记住当前句，按新模式重建队列并从该句继续
+        var wasActive = playAll.active;
+        var curN = (wasActive && playAll.qi > 0) ? playAll.q[playAll.qi - 1].n : null;
         document.querySelectorAll('.modes button').forEach(function (x) { x.classList.remove('active'); });
         btn.classList.add('active');
         var m = btn.getAttribute('data-m');
@@ -235,11 +239,22 @@
           el.classList.toggle('hide-zh', m === 'it');
           /* IPA 常显，任何模式都不隐藏 */
         });
+        if (wasActive) {
+          stopPlayAll();
+          var nq = buildQueue();
+          var idx = 0;
+          if (curN != null) {
+            for (var i = 0; i < nq.length; i++) {
+              if (nq[i].n === curN) { idx = i; break; }
+            }
+          }
+          startPlayAll(idx);
+        }
       });
     });
   }
 
-  // ---- 每课 100 句连播：依次播放意大利语原声，循环默认关闭 ----
+  // ---- 每课 100 句连播：按显示模式依次播放中文 / 英文 / 意语，循环默认关闭 ----
   function clearPlaying() {
     document.querySelectorAll('#list .line.playing').forEach(function (x) { x.classList.remove('playing'); });
     document.querySelectorAll('#list .sent.speaking').forEach(function (x) { x.classList.remove('speaking'); });
@@ -255,21 +270,40 @@
     }
   }
 
+  function currentMode() {
+    var b = document.querySelector('.modes button.active');
+    return b ? b.getAttribute('data-m') : 'all';
+  }
+
+  // 三语 → 中/英/意；中意 → 中/意；仅意语 → 意
+  function langsFor(mode) {
+    if (mode === 'it') return ['it'];
+    if (mode === 'zh-it') return ['zh', 'it'];
+    return ['zh', 'en', 'it'];
+  }
+
+  // 按当前显示模式 + 当前可见句构建队列：一句可展开为多条语言音频
+  function buildQueue() {
+    var langs = langsFor(currentMode());
+    var q = [];
+    [].slice.call(document.querySelectorAll('#list .sent')).forEach(function (row) {
+      if (row.style.display === 'none') return;
+      langs.forEach(function (lang) {
+        var el = row.querySelector('.' + lang + '[data-audio]');
+        if (el) q.push({ el: el, src: el.getAttribute('data-audio'), n: row.getAttribute('data-n') });
+      });
+    });
+    return q;
+  }
+
   function playSeq() {
     if (!playAll.active) return;
-    var rows = playAll.rows;
-    if (playAll.idx >= rows.length) {
-      if (!playAll.loop) { stopPlayAll(); return; }
-      playAll.idx = 0;
-    }
-    // 找下一句有意大利语原声且可见的句子
-    while (playAll.idx < rows.length) {
-      var row = rows[playAll.idx++];
-      if (row.style.display === 'none') continue;
-      var el = row.querySelector('.it[data-audio]');
-      if (!el) continue;
-      setPlaying(el);
-      var src = el.getAttribute('data-audio');
+    while (playAll.qi < playAll.q.length) {
+      var item = playAll.q[playAll.qi++];
+      var row = item.el.closest ? item.el.closest('.sent') : null;
+      if (row && row.style.display === 'none') continue;   // 搜索过滤后跳到可见句
+      setPlaying(item.el);
+      var src = item.src;
       var url = blobUrls[src] || src;
       enqueue(src);
       var a = ensurePlayer();
@@ -283,24 +317,31 @@
       if (p && p.catch) p.catch(playSeq);
       return;
     }
-    // 本课没有可播放原声
+    // 队列走完：只有开启循环才重建队列（反映搜索/模式变化）回到开头
+    if (playAll.loop) {
+      playAll.q = buildQueue();
+      playAll.qi = 0;
+      if (playAll.q.length) { playSeq(); return; }
+    }
     stopPlayAll();
   }
 
-  function startPlayAll() {
-    playAll.rows = [].slice.call(document.querySelectorAll('#list .sent'));
-    playAll.idx = 0;
+  function startPlayAll(startIdx) {
+    playAll.q = buildQueue();
+    playAll.qi = (startIdx && startIdx > 0) ? startIdx : 0;
+    if (playAll.qi >= playAll.q.length) playAll.qi = 0;
     playAll.active = true;
     var btn = document.getElementById('play-all');
     if (btn) { btn.textContent = '⏹ 停止播放'; btn.classList.add('primary'); }
+    if (!playAll.q.length) { stopPlayAll(); return; }
     playSeq();
   }
 
   function stopPlayAll() {
-    if (!playAll.active && !playAll.idx) return;
+    if (!playAll.active && !playAll.q.length) return;
     playAll.active = false;
-    playAll.idx = 0;
-    playAll.rows = [];
+    playAll.qi = 0;
+    playAll.q = [];
     var a = player;
     if (a) { try { a.pause(); } catch (e) {} a.onended = null; a.onerror = null; }
     clearPlaying();
