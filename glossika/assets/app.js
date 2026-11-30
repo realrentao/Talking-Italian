@@ -17,7 +17,7 @@
   var canFetch = typeof fetch === 'function' &&
                  typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function';
   // 连播队列：每句按显示模式展开为多条语言音频；mode 在切换按钮时同步
-  var playAll = { active: false, loop: false, q: [], qi: 0, mode: 'all' };
+  var playAll = { active: false, loop: false, shuffle: false, q: [], qi: 0, mode: 'zh-it' };
   var ipaOn = false;   // IPA 音标默认关闭，切课保持
 
   function ensurePlayer() {
@@ -206,7 +206,7 @@
           '>' + esc(txt) + '</div>';
       }
       var rows = L.items.map(function (it) {
-        return '<div class="sent" data-n="' + it.n + '"><div class="n">' + it.n + '</div><div class="body">' +
+        return '<div class="sent hide-en" data-n="' + it.n + '"><div class="n">' + it.n + '</div><div class="body">' +
           line('zh', it.zh || '', it.zhAudio) +
           line('en', it.en, it.enAudio) +
           line('it', it.it, it.itAudio) +
@@ -218,9 +218,10 @@
         '<a class="btn" style="margin-left:auto" href="#/book/' + b + '">返回分册</a></div>' +
         '<div class="toolbar"><input id="search" class="search" placeholder="搜索中文 / 英文 / 意大利语…">' +
         '<div class="play-ctrl"><button id="play-all" class="btn">▶ 全部播放</button>' +
-        '<button id="loop-toggle" class="btn' + (playAll.loop ? ' active' : '') + '" aria-pressed="' + (playAll.loop ? 'true' : 'false') + '">↻ 循环播放</button></div>' +
-        '<div class="modes"><button data-m="all" class="active">三语</button>' +
-        '<button data-m="zh-it">中意</button><button data-m="it">仅意语</button></div>' +
+        '<button id="loop-toggle" class="btn' + (playAll.loop ? ' active' : '') + '" aria-pressed="' + (playAll.loop ? 'true' : 'false') + '">↻ 循环</button>' +
+        '<button id="shuffle-toggle" class="btn' + (playAll.shuffle ? ' active' : '') + '" aria-pressed="' + (playAll.shuffle ? 'true' : 'false') + '">🔀 随机</button></div>' +
+        '<div class="modes"><button data-m="all">三语</button>' +
+        '<button data-m="zh-it" class="active">中意</button><button data-m="it">仅意语</button></div>' +
         '<button id="ipa-toggle" class="btn' + (ipaOn ? ' active' : '') +
         '" aria-pressed="' + (ipaOn ? 'true' : 'false') + '">IPA 音标</button></div>' +
         '<div id="list"' + (ipaOn ? '' : ' class="hide-ipa"') + '>' + rows + '</div>' +
@@ -252,6 +253,12 @@
       loopBtn.classList.toggle('active', playAll.loop);
       loopBtn.setAttribute('aria-pressed', playAll.loop ? 'true' : 'false');
     });
+    var shuffleBtn = document.getElementById('shuffle-toggle');
+    if (shuffleBtn) shuffleBtn.addEventListener('click', function () {
+      playAll.shuffle = !playAll.shuffle;
+      shuffleBtn.classList.toggle('active', playAll.shuffle);
+      shuffleBtn.setAttribute('aria-pressed', playAll.shuffle ? 'true' : 'false');
+    });
     var ipaBtn = document.getElementById('ipa-toggle');
     if (ipaBtn) ipaBtn.addEventListener('click', function () {
       ipaOn = !ipaOn;
@@ -268,6 +275,7 @@
         document.querySelectorAll('.modes button').forEach(function (x) { x.classList.remove('active'); });
         btn.classList.add('active');
         var m = btn.getAttribute('data-m');
+        playAll.mode = m;
         document.querySelectorAll('#list .sent').forEach(function (el) {
           el.classList.toggle('hide-en', m !== 'all');
           el.classList.toggle('hide-zh', m === 'it');
@@ -320,8 +328,17 @@
   function buildQueue() {
     var langs = langsFor(currentMode());
     var q = [];
-    [].slice.call(document.querySelectorAll('#list .sent')).forEach(function (row) {
-      if (row.style.display === 'none') return;
+    var rows = [].slice.call(document.querySelectorAll('#list .sent')).filter(function (row) {
+      return row.style.display !== 'none';
+    });
+    // 随机按「句」洗牌，保证同一句的 zh/en/it 仍连续播放
+    if (playAll.shuffle) {
+      for (var i = rows.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = rows[i]; rows[i] = rows[j]; rows[j] = t;
+      }
+    }
+    rows.forEach(function (row) {
       langs.forEach(function (lang) {
         var el = row.querySelector('.' + lang + '[data-audio]');
         if (el) q.push({ el: el, src: el.getAttribute('data-audio'), n: row.getAttribute('data-n') });
