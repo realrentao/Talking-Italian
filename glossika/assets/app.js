@@ -19,6 +19,7 @@
   // 连播队列：每句按显示模式展开为多条语言音频；mode 在切换按钮时同步
   var playAll = { active: false, loop: false, shuffle: false, q: [], qi: 0, mode: 'zh-it' };
   var ipaOn = false;   // IPA 音标默认关闭，切课保持
+  var playGen = 0;     // 连播代次：切 src/停止后旧的 onended/onerror 全部失效，防止连锁跳句
 
   function ensurePlayer() {
     if (!player) {
@@ -40,11 +41,23 @@
     if (blobUrls[src]) return;
     blobUrls[src] = url;
     cacheOrder.push(src);
-    while (cacheOrder.length > MAX_CACHE) {
-      var old = cacheOrder.shift();
-      if (old === currentSrc) { cacheOrder.push(old); continue; }
-      revoke(old);
+    // 连播期间：正在播的 + 队列里还没播的全部保护，绝不回收，避免播到中途 blob 失效
+    var keep = Object.create(null);
+    keep[currentSrc] = true;
+    if (playAll.active) {
+      for (var i = playAll.qi; i < playAll.q.length; i++) {
+        if (playAll.q[i] && playAll.q[i].src) keep[playAll.q[i].src] = true;
+      }
     }
+    var kept = [];
+    var dropped = [];
+    for (var k = 0; k < cacheOrder.length; k++) {
+      var s = cacheOrder[k];
+      if (keep[s] || s === currentSrc) kept.push(s); else dropped.push(s);
+    }
+    // 只回收最旧的非保护项，直到回到上限；保护项不受上限限制
+    while (dropped.length > MAX_CACHE - kept.length) revoke(dropped.shift());
+    cacheOrder = kept.concat(dropped);
   }
 
   // 有限并发、低优先级预取。每个 mp3 只有 10~20KB，并发 3 不会抢播放带宽
@@ -361,15 +374,30 @@
       var src = item.src;
       var url = blobUrls[src] || src;
       enqueue(src, true);
+      var gen = ++playGen;                       // 本次播放唯一代次
       var a = ensurePlayer();
+      // 关键：先解绑旧回调再换 src。换 src 会异步触发上一条的 error/emptied，
+      // 若旧 onended/onerror 还挂着，会被误当成"播完"而连锁推进，队列迅速耗尽 → 连播提前断
+      a.onended = null;
+      a.onerror = null;
       try { a.pause(); } catch (e) {}
-      if (a.src !== url) a.src = url;
+      // 转成绝对 URL 再比较：相对路径与 a.src 的绝对值永不相等，旧代码会反复重设 src
+      var absUrl = url.indexOf('blob:') === 0 ? url : new URL(url, location.href).href;
+      if (a.src !== absUrl) a.src = absUrl;
       currentSrc = src;
       try { a.currentTime = 0; } catch (e) {}
-      a.onended = playSeq;
-      a.onerror = playSeq;
+      var advance = function () {
+        if (!playAll.active || gen !== playGen) return;   // 过期回调一律忽略
+        playSeq();
+      };
+      // 看门狗：任一音频卡在加载（play() 不 resolve 且无 ended/error）时强制前进，
+      // 否则整条连播会永久停在这一句。20 秒上限按最长句子留足余量。
+      var wdTimer = setTimeout(advance, 20000);
+      var advanceOnce = function () { clearTimeout(wdTimer); advance(); };
+      a.onended = advanceOnce;
+      a.onerror = advanceOnce;
       var p = a.play();
-      if (p && p.catch) p.catch(playSeq);
+      if (p && p.catch) p.catch(advanceOnce);
       return;
     }
     // 队列走完：只有开启循环才重建队列（反映搜索/模式变化）回到开头
@@ -394,6 +422,7 @@
 
   function stopPlayAll() {
     if (!playAll.active && !playAll.q.length) return;
+    playGen++;                       // 作废所有在途回调，避免停止后异步 error 复活连播
     playAll.active = false;
     playAll.qi = 0;
     playAll.q = [];
@@ -417,9 +446,12 @@
     var clear = function () { el.classList.remove('playing'); if (row) row.classList.remove('speaking'); };
     try {
       var a = ensurePlayer();
+      a.onended = null;
+      a.onerror = null;
       try { a.pause(); } catch (e) {}
       var url = blobUrls[src] || src;
-      if (a.src !== url) a.src = url;
+      var absUrl = url.indexOf('blob:') === 0 ? url : new URL(url, location.href).href;
+      if (a.src !== absUrl) a.src = absUrl;
       currentSrc = src;
       enqueue(src, true);
       try { a.currentTime = 0; } catch (e) {}
