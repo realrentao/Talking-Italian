@@ -48,7 +48,7 @@
       var src = queue.shift();
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-      var opt = { credentials: 'omit', cache: 'force-cache' };
+      var opt = { credentials: 'same-origin', cache: 'force-cache' };
       if (ctrl) opt.signal = ctrl.signal;
       try { opt.priority = 'low'; } catch (e) {}
       activeFetches++;

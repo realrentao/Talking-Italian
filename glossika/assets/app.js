@@ -66,7 +66,7 @@
       var src = queue.shift();
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-      var opt = { credentials: 'omit', cache: 'force-cache' };
+      var opt = { credentials: 'same-origin', cache: 'force-cache' };
       if (ctrl) opt.signal = ctrl.signal;
       try { opt.priority = 'low'; } catch (e) {}
       activeFetches++;
@@ -170,9 +170,8 @@
     shellNav('home');
     VIEWS.innerHTML =
       '<header class="hero"><div class="hero-inner">' +
-      '<span class="eyebrow">GLOSSIKA · ITALIAN FLUENCY</span>' +
-      '<h1>Glossika 意大利语流利度</h1>' +
-      '<p>三册共 3000 个高频句型，中 / 英 / 意三语逐句对照，附意大利语 IPA 发音。中文置顶，点击任意一行即可听对应原声发音；发音仅来自已上传的教材 mp3。</p>' +
+      '<h1>意大利语流利说</h1>' +
+      '<p>三册共 3000 个高频句型，中 / 英 / 意三语逐句对照，附意大利语 IPA 发音。</p>' +
       '<div class="hero-stats"><div class="hero-stat"><b>3</b><span>册</span></div>' +
       '<div class="hero-stat"><b>30</b><span>课</span></div>' +
       '<div class="hero-stat"><b>3000</b><span>句型</span></div></div>' +
