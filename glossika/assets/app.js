@@ -147,7 +147,7 @@
           '<div class="orig">Glossika Italian Fluency ' + b + '</div>' +
           '<p>1000 个递进句型，覆盖日常、旅行、情感与抽象表达，按科学间隔重复编排。</p>' +
           '<span class="cta">进入分册 →</span></a>';
-      }).join('') + '</div><div class="notice">中文为依据原书英文释义翻译的参考译文，意大利语原文与 IPA 均保留自原书。中 / 英 / 意三行均可点击听发音，发音只播放已上传的教材原声 mp3，不使用浏览器合成音；未上传原声的句子点击后静默。</div></section></div>' +
+      }).join('') + '</div></section></div>' +
       footer();
   }
 
@@ -388,7 +388,7 @@
   };
 
   function footer() {
-    return '<footer class="site-footer">Glossika Italian Fluency 1–3 · 中英意三语对照学习站 · 发音仅来自上传的原声 mp3</footer>';
+    return '<footer class="site-footer">中英意三语对照学习站</footer>';
   }
 
   function route() {
