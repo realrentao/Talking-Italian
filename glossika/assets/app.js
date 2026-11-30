@@ -10,11 +10,9 @@
   var pending = Object.create(null);
   var cacheOrder = [];
   var queue = [];
-  var fetching = false;
-  var MAX_CACHE = 6;
-  var idle = window.requestIdleCallback
-    ? function (fn) { window.requestIdleCallback(fn, { timeout: 600 }); }
-    : function (fn) { setTimeout(fn, 200); };
+  var MAX_CACHE = 18;                 // 三语连播一句 3 条，缓存覆盖约 6 句
+  var MAX_PARALLEL = 3;               // 小文件并发预取，避免串行排队
+  var activeFetches = 0;
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var canFetch = typeof fetch === 'function' &&
                  typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function';
@@ -49,33 +47,34 @@
     }
   }
 
-  // 串行、低优先级预取；音频都很小，播放中保持 1 个请求，点下一句才能命中缓存
+  // 有限并发、低优先级预取。每个 mp3 只有 10~20KB，并发 3 不会抢播放带宽
   function pump() {
-    if (fetching || !queue.length || !canFetch) return;
-    var src = queue.shift();
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-    var opt = { credentials: 'omit', cache: 'default' };
-    if (ctrl) opt.signal = ctrl.signal;
-    try { opt.priority = 'low'; } catch (e) {}
-    fetching = true;
-    fetch(src, opt)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(function (b) { remember(src, URL.createObjectURL(b)); })
-      .catch(function () {})
-      .then(function () {
-        clearTimeout(timer);
-        delete pending[src];
-        fetching = false;
-        pump();
-      });
+    while (activeFetches < MAX_PARALLEL && queue.length && canFetch) {
+      var src = queue.shift();
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      var opt = { credentials: 'omit', cache: 'force-cache' };
+      if (ctrl) opt.signal = ctrl.signal;
+      try { opt.priority = 'low'; } catch (e) {}
+      activeFetches++;
+      fetch(src, opt)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function (b) { remember(src, URL.createObjectURL(b)); })
+        .catch(function () {})
+        .then(function () {
+          clearTimeout(timer);
+          delete pending[src];
+          activeFetches--;
+          pump();
+        });
+    }
   }
 
-  function enqueue(src) {
+  function enqueue(src, urgent) {
     if (!src || !canFetch || blobUrls[src] || pending[src]) return;
     if (conn && conn.saveData) return;
     pending[src] = true;
-    queue.push(src);
+    if (urgent) queue.unshift(src); else queue.push(src);
     pump();
   }
 
@@ -84,7 +83,7 @@
     return m ? m[1] : '';
   }
 
-  // 点击后只预热相邻两句的同语种原声：从 12 个请求降到 2 个
+  // 点击后立即预热前后各 2 句的同语种原声（不再等 idle 回调）
   function prewarm(el) {
     var row = el.closest ? el.closest('.sent') : null;
     if (!row || !row.parentNode) return;
@@ -92,10 +91,11 @@
     var i = rows.indexOf(row);
     if (i < 0) return;
     var near = [];
-    if (rows[i - 1]) near.push(rows[i - 1]);
-    if (rows[i + 1]) near.push(rows[i + 1]);
+    for (var k = Math.max(0, i - 2); k <= Math.min(rows.length - 1, i + 2); k++) {
+      if (k !== i) near.push(rows[k]);
+    }
     var lang = langOf(el.getAttribute('data-audio'));
-    idle(function () {
+    setTimeout(function () {
       if (document.hidden) return;
       near.forEach(function (r) {
         [].slice.call(r.querySelectorAll('[data-audio]')).forEach(function (n) {
@@ -103,6 +103,31 @@
           if (src && (!lang || langOf(src) === lang)) enqueue(src);
         });
       });
+    }, 0);
+  }
+
+  // 首屏预取：可见句（含 180px 缓冲）在点击前就进 Blob 缓存，消除冷启动等待
+  var visObserver = null;
+  function observeVisible() {
+    if (visObserver) { visObserver.disconnect(); visObserver = null; }
+    if (!('IntersectionObserver' in window)) return;
+    var budget = 15;
+    var primed = false;
+    visObserver = new IntersectionObserver(function (entries) {
+      if (primed) budget = Math.min(budget + 3, 9);  // 滚动时少量补充，避免无限预取
+      primed = true;
+      var vis = entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+      vis.forEach(function (e) {
+        [].slice.call(e.target.querySelectorAll('[data-audio]')).forEach(function (n) {
+          if (budget <= 0) return;
+          var src = n.getAttribute('data-audio');
+          if (src && !blobUrls[src] && !pending[src]) { enqueue(src); budget--; }
+        });
+      });
+    }, { rootMargin: '180px 0px' });
+    [].slice.call(document.querySelectorAll('#list .sent')).forEach(function (row) {
+      visObserver.observe(row);
     });
   }
 
@@ -209,6 +234,7 @@
 
   function bindLesson() {
     stopPlayAll();   // 切课/重进时停掉上一课的连播
+    observeVisible();  // 首屏音频提前预取
     var search = document.getElementById('search');
     search.addEventListener('input', function () {
       var q = search.value.trim().toLowerCase();
@@ -306,6 +332,10 @@
 
   function playSeq() {
     if (!playAll.active) return;
+    // 连播前瞻：播放当前条时就把后续 5 条塞进预取队列，保持流水线不断流
+    for (var k = playAll.qi; k < Math.min(playAll.qi + 5, playAll.q.length); k++) {
+      if (playAll.q[k] && playAll.q[k].src) enqueue(playAll.q[k].src);
+    }
     while (playAll.qi < playAll.q.length) {
       var item = playAll.q[playAll.qi++];
       var row = item.el.closest ? item.el.closest('.sent') : null;
@@ -313,7 +343,7 @@
       setPlaying(item.el);
       var src = item.src;
       var url = blobUrls[src] || src;
-      enqueue(src);
+      enqueue(src, true);
       var a = ensurePlayer();
       try { a.pause(); } catch (e) {}
       if (a.src !== url) a.src = url;
@@ -374,6 +404,7 @@
       var url = blobUrls[src] || src;
       if (a.src !== url) a.src = url;
       currentSrc = src;
+      enqueue(src, true);
       try { a.currentTime = 0; } catch (e) {}
       a.onended = clear;
       a.onerror = clear;
@@ -391,6 +422,7 @@
 
   function route() {
     stopPlayAll();   // 离开课程页（含切到总览/分册）时统一停止连播
+    if (visObserver) { visObserver.disconnect(); visObserver = null; }
     var hash = location.hash.replace(/^#\/?/, '');
     if (!hash) return home();
     if (hash.indexOf('book/') === 0) return bookView(+hash.split('/')[1]);
