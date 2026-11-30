@@ -142,9 +142,7 @@
       '<div class="wrap"><section class="section"><div class="section-head"><h2>选择分册</h2>' +
       '<span class="sub">每册 1000 句 · 分 10 课 · 每课 100 句</span></div><div class="card-grid">' +
       [1, 2, 3].map(function (b) {
-        return '<a class="book-card" href="#/book/' + b + '"><span class="badge">FLUENCY ' + b + '</span>' +
-          '<span class="card-no">BOOK 0' + b + '</span><h3>意大利语流利度 ' + b + '</h3>' +
-          '<div class="orig">Glossika Italian Fluency ' + b + '</div>' +
+        return '<a class="book-card" href="#/book/' + b + '"><h3>意大利语流利说 ' + b + '</h3>' +
           '<p>1000 个递进句型，覆盖日常、旅行、情感与抽象表达，按科学间隔重复编排。</p>' +
           '<span class="cta">进入分册 →</span></a>';
       }).join('') + '</div></section></div>' +
