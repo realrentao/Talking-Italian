@@ -8,8 +8,8 @@
   var pending = Object.create(null);  // 正在预取的 src
   var cacheOrder = [];                // LRU
   var queue = [];                     // 预取队列
-  var MAX_CACHE = 12;                 // 视口预取后缓存覆盖更多相邻句
-  var MAX_PARALLEL = 3;               // 小文件并发预取
+  var MAX_CACHE = 24;                 // 视口预取后缓存覆盖更多相邻句
+  var MAX_PARALLEL = 6;               // 小文件并发预取，提高首屏命中率
   var activeFetches = 0;
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var canFetch = typeof fetch === 'function' &&
@@ -47,10 +47,10 @@
     while (activeFetches < MAX_PARALLEL && queue.length && canFetch) {
       var src = queue.shift();
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
       var opt = { credentials: 'same-origin', cache: 'force-cache' };
       if (ctrl) opt.signal = ctrl.signal;
-      try { opt.priority = 'low'; } catch (e) {}
+      try { opt.priority = 'high'; } catch (e) {}
       activeFetches++;
       fetch(src, opt)
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
@@ -79,7 +79,7 @@
     var i = nodes.indexOf(el);
     if (i < 0) return;
     var near = [];
-    for (var k = Math.max(0, i - 2); k <= Math.min(nodes.length - 1, i + 2); k++) {
+    for (var k = Math.max(0, i - 3); k <= Math.min(nodes.length - 1, i + 3); k++) {
       if (k !== i) near.push(nodes[k]);
     }
     setTimeout(function () {
@@ -91,10 +91,10 @@
   // 首屏预取：可见词条在点击前就进 Blob 缓存，消除冷启动等待
   function observeVisible() {
     if (!('IntersectionObserver' in window)) return;
-    var budget = 12;
+    var budget = 24;
     var primed = false;
     var io = new IntersectionObserver(function (entries) {
-      if (primed) budget = Math.min(budget + 3, 8);
+      if (primed) budget = Math.min(budget + 4, 14);
       primed = true;
       var vis = entries.filter(function (e) { return e.isIntersecting; })
         .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
@@ -103,7 +103,7 @@
         var src = e.target.getAttribute('data-audio');
         if (src && !blobUrls[src] && !pending[src]) { enqueue(src); budget--; }
       });
-    }, { rootMargin: '180px 0px' });
+    }, { rootMargin: '300px 0px' });
     [].slice.call(document.querySelectorAll('[data-audio]')).forEach(function (n) { io.observe(n); });
   }
 
@@ -116,9 +116,10 @@
     var a = ensurePlayer();
     try { a.pause(); } catch (e) {}
     var url = blobUrls[src] || src;
-    if (a.src !== url) a.src = url;   // 有缓存则同步切到 blob，点击当帧就能 play
+    // 统一用绝对 URL 比较：相对 src 与 a.src 永不相等会导致每次点击都强制重载
+    var abs = url.indexOf('blob:') === 0 ? url : new URL(url, location.href).href;
+    if (a.src !== abs) a.src = abs;   // 命中 blob 则当帧出声；未命中则浏览器直连不与 fetch 竞争
     currentSrc = src;
-    enqueue(src, true);
     try { a.currentTime = 0; } catch (e) {}
     var clear = function () { el.classList && el.classList.remove('speaking'); };
     a.onended = clear;

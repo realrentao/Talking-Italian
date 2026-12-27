@@ -10,8 +10,8 @@
   var pending = Object.create(null);
   var cacheOrder = [];
   var queue = [];
-  var MAX_CACHE = 18;                 // 三语连播一句 3 条，缓存覆盖约 6 句
-  var MAX_PARALLEL = 3;               // 小文件并发预取，避免串行排队
+  var MAX_CACHE = 36;                 // 三语连播一句 3 条，缓存覆盖约 12 句
+  var MAX_PARALLEL = 6;               // 小文件并发预取，提高首屏命中率
   var activeFetches = 0;
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var canFetch = typeof fetch === 'function' &&
@@ -65,10 +65,10 @@
     while (activeFetches < MAX_PARALLEL && queue.length && canFetch) {
       var src = queue.shift();
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
       var opt = { credentials: 'same-origin', cache: 'force-cache' };
       if (ctrl) opt.signal = ctrl.signal;
-      try { opt.priority = 'low'; } catch (e) {}
+      try { opt.priority = 'high'; } catch (e) {}
       activeFetches++;
       fetch(src, opt)
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
@@ -104,7 +104,7 @@
     var i = rows.indexOf(row);
     if (i < 0) return;
     var near = [];
-    for (var k = Math.max(0, i - 2); k <= Math.min(rows.length - 1, i + 2); k++) {
+    for (var k = Math.max(0, i - 3); k <= Math.min(rows.length - 1, i + 3); k++) {
       if (k !== i) near.push(rows[k]);
     }
     var lang = langOf(el.getAttribute('data-audio'));
@@ -124,10 +124,10 @@
   function observeVisible() {
     if (visObserver) { visObserver.disconnect(); visObserver = null; }
     if (!('IntersectionObserver' in window)) return;
-    var budget = 15;
+    var budget = 30;
     var primed = false;
     visObserver = new IntersectionObserver(function (entries) {
-      if (primed) budget = Math.min(budget + 3, 9);  // 滚动时少量补充，避免无限预取
+      if (primed) budget = Math.min(budget + 5, 15);  // 滚动时少量补充，避免无限预取
       primed = true;
       var vis = entries.filter(function (e) { return e.isIntersecting; })
         .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
@@ -138,7 +138,7 @@
           if (src && !blobUrls[src] && !pending[src]) { enqueue(src); budget--; }
         });
       });
-    }, { rootMargin: '180px 0px' });
+    }, { rootMargin: '300px 0px' });
     [].slice.call(document.querySelectorAll('#list .sent')).forEach(function (row) {
       visObserver.observe(row);
     });
@@ -372,7 +372,6 @@
       setPlaying(item.el);
       var src = item.src;
       var url = blobUrls[src] || src;
-      enqueue(src, true);
       var gen = ++playGen;                       // 本次播放唯一代次
       var a = ensurePlayer();
       // 关键：先解绑旧回调再换 src。换 src 会异步触发上一条的 error/emptied，
@@ -452,7 +451,6 @@
       var absUrl = url.indexOf('blob:') === 0 ? url : new URL(url, location.href).href;
       if (a.src !== absUrl) a.src = absUrl;
       currentSrc = src;
-      enqueue(src, true);
       try { a.currentTime = 0; } catch (e) {}
       a.onended = clear;
       a.onerror = clear;
